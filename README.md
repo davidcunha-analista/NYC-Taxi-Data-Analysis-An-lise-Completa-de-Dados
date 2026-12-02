@@ -15,10 +15,10 @@ Para isso, o projeto:
 3. Testa cada achado com controles, para separar efeito real de efeito de composição.
 4. Entrega um dashboard e recomendações priorizadas, com nível de confiança e limitações.
 
-# Créditos
-([preencher](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page))
+Créditos
+([Website](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page))
 
-# Tecnologias
+Tecnologias
 (Python, Excel, Power BI)
 
 Perguntas de negócio
@@ -30,5 +30,15 @@ Perguntas de negócio
 5	Quanto do valor pago é corrida e quanto é taxa?	
 6	A demanda está onde se rende mais?	
 7	Os dados são confiáveis para decidir?	
+
+# Step 1: Limpeza dos dados
+Nesta etapa, carreguei a base bruta e apliquei regras de qualidade antes de qualquer análise. O objetivo foi uma base confiável para volume, tarifa, tempo e gorjeta, e não "encolher" o dataset à força.
+      Antes       Depois
+Linhas 3.837.248	3.646.729
+Colunas 21	      +1(duração)
+Idioma e formato	inglês, valores "crus"	regras de qualidade aplicadas
+Linhas removidas		190.519 (~5%)
+
+
 
 
