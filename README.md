@@ -1,12 +1,12 @@
 # Análise de Corridas de Táxi de Nova York: quando e onde o tempo rende
 Análise Completa de Dados — NYC Taxi 🚕do dado bruto ao Dashboard, com recomendações de negócio.
 
-Sobre o projeto
+# Sobre o projeto
 Este projeto analisa corridas de táxi amarelo de Nova York publicadas pela NYC TLC (a comissão de táxis da cidade). A base completa tem 3.837.248 corridas. A limpeza (Step 1) foi feita sobre toda a base e deixou 3.646.729 corridas válidas.
 A análise (Step 2) e o dashboard (Step 3) usam uma amostra legível de 80.000 corridas, com colunas em português, valores em US$ e unidades escritas por extenso. Essa amostra cobre um único dia: segunda-feira, 01/06/2026. Por isso, o projeto não afirma nada sobre dia útil vs fim de semana nem sobre sazonalidade.
 O foco é análise: entender o que os dados dizem, testar se cada conclusão resiste a controles e transformar o resultado em recomendações práticas, deixando explícito o que os dados não permitem concluir.
 
-Objetivo
+# Objetivo
 Responder, com dados, à pergunta central: onde e quando uma corrida de táxi em Nova York realmente compensa, e o que a gorjeta revela sobre o comportamento do passageiro?
 Para isso, o projeto:
 
@@ -15,10 +15,10 @@ Para isso, o projeto:
 3. Testa cada achado com controles, para separar efeito real de efeito de composição.
 4. Entrega um dashboard e recomendações priorizadas, com nível de confiança e limitações.
 
-Créditos
+# Créditos
 ([preencher](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page))
 
-Tecnologias
+# Tecnologias
 (Python, Excel, Power BI)
 
 Perguntas de negócio
