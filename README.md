@@ -1,6 +1,6 @@
 # Análise de Corridas de Táxi de Nova York: quando e onde o tempo rende
  
-Projeto de análise de dados com corridas de táxi amarelo de Nova York (fonte: NYC TLC Trip Record Data), do dado bruto ao dashboard, com recomendações de negócio.
+Análise Completa de Dados — NYC Taxi 🚕, do dado bruto ao dashboard, com recomendações de negócio.
  
 ## Sumário
  
@@ -34,11 +34,11 @@ Para isso, o projeto:
 4. Entrega um dashboard e recomendações priorizadas, com nível de confiança e limitações.
 ## Créditos
  
-(preencher)
+(https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
  
 ## Tecnologias
  
-(preencher)
+(Python, Excel, Power BI)
  
 ## Perguntas de negócio
  
@@ -60,7 +60,6 @@ Para isso, o projeto:
  
 Nesta etapa, carreguei a base bruta e apliquei regras de qualidade antes de qualquer análise. O objetivo foi uma base confiável para volume, tarifa, tempo e gorjeta, e não "encolher" o dataset à força.
  
-Link do script: (adicionar link do script de limpeza)
  
 | | Antes | Depois |
 |---|---|---|
