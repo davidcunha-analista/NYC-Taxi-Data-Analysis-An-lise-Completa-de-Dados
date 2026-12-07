@@ -186,8 +186,6 @@ Nesta etapa conheci a base antes de responder qualquer pergunta de negócio. Sã
  
 Regra que segui: **cada decisão vem com o motivo**, e **não apago dados sem medir o impacto**. Para cada passo descrevo o que fiz, por quê e o que encontrei.
  
-Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
- 
 #### 2.1 Carga e conversão de tipos
  
 **O que fiz:** converti os textos formatados (`US$ 16,30`, `2,90 mi`, `16,0 min`) em números e as datas em formato de data e hora, e criei a coluna `hora` a partir do horário de embarque.
@@ -210,7 +208,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** se a média é bem maior que a mediana, há cauda longa (poucas corridas enormes puxando a média), e isso decide se uso média ou mediana depois.
  
-![Distribuições de distância, duração e tarifa](img/01_distribuicoes.png)
+![Distribuições](imagens-do-projeto/01_distribuicoes%20-%20NY.png)
  
 **O que encontrei:** a mediana da distância é **1,65 mi** e a da tarifa **US$ 13,50**, mas o máximo é **81 mi** e **US$ 474**. A distribuição é assimétrica à direita (assimetria ≈ 3). **Decisão:** uso **mediana** para falar de "corrida típica" e **soma ponderada** para falar de receita. Os gráficos foram cortados no percentil 99 apenas para visualização; os dados não foram alterados.
  
@@ -266,7 +264,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** antes de comparar horários, preciso saber se todas as horas estão completas.
  
-![Corridas por hora de coleta](img/02_corridas_por_hora.png)
+![Corridas por hora](imagens-do-projeto/02_corridas%20por%20hora%20-%20NY.png)
  
 **O que encontrei:** o volume cai de ~5.300 corridas às 21h para ~1.800 às 22h e apenas 2 às 23h, e a última coleta é às 23:00. Isso parece corte na amostra, não comportamento real da cidade. **Decisão:** nas análises por hora uso só **0h às 21h** (77.825 corridas) e registro 22h e 23h como limitação.
  
@@ -276,7 +274,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** a receita total por hora só reflete quantas corridas houve. Para saber quando o tempo "rende" mais, comparo ganho por minuto e por milha. Uso a média ponderada, e não a média de razões, para que corridas curtas não distorçam.
  
-![Velocidade mediana e tarifa por minuto e por milha, por hora](img/03_velocidade_e_tarifa_por_hora.png)
+![Velocidade e tarifa por hora](imagens-do-projeto/03_velocidade%20e%20tarifa%20por%20hora%20-%20NY.png)
  
 **O que encontrei:** a velocidade mediana cai de **15 a 17 mph na madrugada** para **~7 mph ao meio-dia**. A **tarifa por minuto cai de ~US$ 1,80 a 2,00 (madrugada) para ~US$ 1,05 (meio do dia)**, enquanto a **tarifa por milha sobe** de ~US$ 4,5 para ~US$ 6,4. Hipótese: o taxímetro cobra por distância quando o carro anda rápido e por tempo quando está lento (regra a confirmar no site da NYC TLC). Consequência: a hora com mais receita total (17h e 18h) **não é** a hora em que o tempo rende mais.
  
@@ -286,7 +284,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** gorjeta é o campo mais fácil de interpretar errado.
  
-![Gorjeta por faixa de distância e distribuição do percentual](img/04_gorjeta.png)
+![Gorjetas](imagens-do-projeto/04_gorjeta%20-%20NY.png)
  
 **O que encontrei:**
 * Em **100%** das corridas em dinheiro a gorjeta é US$ 0, e só ~4% das de cartão ficam sem gorjeta. Isso não significa que quem paga em dinheiro não dá gorjeta: ela **não é registrada**. **Decisão:** toda análise de gorjeta usa **apenas cartão**.
@@ -299,7 +297,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** corridas de aeroporto são poucas e caras. Nos dados, a taxa de aeroporto aparece quase só nas coletas 132 e 138, o que confirma a escolha das zonas.
  
-![Aeroporto: % das corridas vs % do valor total](img/05_aeroporto.png)
+![Aeroporto](imagens-do-projeto/05_aeroporto%20-%20NY.png)
  
 **O que encontrei:** aeroportos são **12,9% das corridas e 33% do valor total**. A tarifa média é **US$ 57** (contra US$ 15 na cidade) e a tarifa por minuto também é maior (~US$ 1,36 vs ~US$ 1,05).
  
@@ -317,7 +315,7 @@ Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
  
 **Por quê:** saber quanto do valor final é corrida de verdade e quais variáveis andam juntas. Usei Spearman porque a base tem cauda longa.
  
-![Matriz de correlação de Spearman](img/06_correlacao.png)
+![Correlação](imagens-do-projeto/06_correlacao%20-%20NY.png)
  
 **O que encontrei:** só **64%** do valor pago é tarifa, **13%** é gorjeta e **~23%** são taxas e extras (congestionamento 7,4%, extra 5,9%, melhoria 3,2%, pedágios 2,2%, CBD 1,7%, MTA 1,6%, aeroporto 0,7%). A tarifa tem correlação muito forte com a **duração (0,97)** e a **distância (0,92)**. O **número de passageiros quase não se relaciona com nada (≤ 0,09)**.
  
@@ -329,7 +327,7 @@ Uma comparação só é justa se eu comparar coisas parecidas. De madrugada as c
  
 **O que fiz:** fixei a faixa de distância (mediana de 1,6 mi) e comparei duração, tarifa por minuto e tarifa por milha entre os períodos do dia.
  
-![A mesma corrida de 1 a 3 mi por período do dia](img/07_mesma_corrida_por_periodo.png)
+![Mesma corrida por período](imagens-do-projeto/07_mesma%20corrida%20por%20periodo%20-%20NY.png)
  
 **O que encontrei:** a duração vai de **7,8 min (0h às 5h)** para **14,6 min (10h às 15h)**, **~1,9× mais tempo** pela mesma distância. O passageiro paga **47% a mais por milha** (US$ 6,20 para US$ 9,11), mas o ganho **por minuto cai 29%** (US$ 1,33 para US$ 0,95). Em **US$ por hora ocupada**: ~US$ 108 (0h às 5h) contra ~US$ 64 (10h às 15h). O efeito do trânsito resiste ao controle. Para dimensionar o peso desse período: 10h às 15h concentra **37%** das corridas de 0h às 21h.
  
@@ -339,7 +337,7 @@ Uma comparação só é justa se eu comparar coisas parecidas. De madrugada as c
  
 **Por quê:** corridas de aeroporto são longas. A vantagem pode ser do aeroporto ou só de ser corrida longa.
  
-![US$ por minuto: aeroporto vs cidade, por período](img/08_aeroporto_por_periodo.png)
+![Aeroporto por período](imagens-do-projeto/08_aeroporto%20por%20periodo%20-%20NY.png)
  
 **O que encontrei:** em **todos** os períodos o aeroporto rende mais por minuto (de **1,1× a 1,6×** a cidade, mais na madrugada e à noite). Porém, entre corridas longas (10 mi ou mais), as que **não** são de aeroporto rendem igual ou mais (US$ 1,47 vs US$ 1,35 por minuto). Boa parte da vantagem vem de **ser corrida longa**. Ressalva: são só 581 corridas longas fora de aeroporto.
  
@@ -349,7 +347,7 @@ Uma comparação só é justa se eu comparar coisas parecidas. De madrugada as c
  
 **Por quê:** valor fixo pesa mais em corrida barata.
  
-![Taxas fixas como percentual da tarifa, por distância](img/09_taxas_por_distancia.png)
+![Taxas por distância](imagens-do-projeto/09_taxas%20por%20distancia%20-%20NY.png)
  
 **O que encontrei:** as taxas custam ~US$ 4,4 a 5,1 por corrida em qualquer faixa, mas equivalem a **55% da tarifa nas corridas de até 1 mi** e a só **7,6% nas de mais de 10 mi**.
  
