@@ -13,7 +13,6 @@ Análise Completa de Dados — NYC Taxi 🚕, do dado bruto ao dashboard, com re
   * [Step 1: Limpeza dos dados](#step-1-limpeza-dos-dados)
   * [Step 2: Análise exploratória (descritiva e diagnóstica)](#step-2-análise-exploratória-descritiva-e-diagnóstica)
   * [Step 3: Dashboard e recomendações](#step-3-dashboard-e-recomendações)
-* [Arquivos do repositório](#arquivos-do-repositório)
 ## Sobre o projeto
  
 Este projeto analisa corridas de táxi amarelo de Nova York publicadas pela NYC TLC (a comissão de táxis da cidade). A base completa tem 3.837.248 corridas. A **limpeza (Step 1)** foi feita sobre toda a base e deixou 3.646.729 corridas válidas.
@@ -403,24 +402,3 @@ Escritas para um gestor de operações de frota. A coluna de confiança diz o qu
 4. Um **modelo** que controle hora, distância e zona ao mesmo tempo para tarifa por minuto e gorjeta.
 5. Confirmar a regra de tarifa com a TLC e o `Total` com o fornecedor 1.
 ---
- 
-## Arquivos do repositório
- 
-```
-├── README.md
-├── EDA_Step2.ipynb
-├── Projeto_passo_a_passo (NY limpa).csv
-├── dashboard_ny_taxi.html
-└── img/
-    ├── 01_distribuicoes.png
-    ├── 02_corridas_por_hora.png
-    ├── 03_velocidade_e_tarifa_por_hora.png
-    ├── 04_gorjeta.png
-    ├── 05_aeroporto.png
-    ├── 06_correlacao.png
-    ├── 07_mesma_corrida_por_periodo.png
-    ├── 08_aeroporto_por_periodo.png
-    ├── 09_taxas_por_distancia.png
-    └── 10_dashboard.png
-```
- 
