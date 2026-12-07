@@ -156,8 +156,6 @@ Nesta etapa conheci a base antes de responder qualquer pergunta de negócio. Sã
 * **Diagnóstica:** *por que* os números são assim (inconsistências, anomalias, o que explica velocidade, receita e gorjeta).
 Regra que segui: **cada decisão vem com o motivo**, e **não apago dados sem medir o impacto**. Para cada passo descrevo o que fiz, por quê e o que encontrei.
  
-Notebook com todo o código: [`EDA_Step2.ipynb`](EDA_Step2.ipynb)
- 
 ### 2.1 Carga e conversão de tipos
  
 **O que fiz:** converti os textos formatados (`US$ 16,30`, `2,90 mi`, `16,0 min`) em números e as datas em formato de data e hora, e criei a coluna `hora` a partir do horário de embarque.
