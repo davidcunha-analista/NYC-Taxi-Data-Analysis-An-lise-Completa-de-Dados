@@ -83,8 +83,6 @@ Python, Excel e Power BI.
  
 Nesta etapa, carreguei a base bruta e apliquei regras de qualidade antes de qualquer análise. O objetivo foi uma base confiável para volume, tarifa, tempo e gorjeta, e não "encolher" o dataset à força.
  
-Link do script de limpeza: **[adicionar link do script/notebook de limpeza]**
- 
 | | Antes | Depois |
 |---|---|---|
 | Linhas | 3.837.248 | 3.646.729 |
@@ -171,7 +169,8 @@ A tabela mostra os principais problemas. Uma mesma corrida pode ter mais de um, 
  
 A limpeza reduziu a base de 3.837.248 para 3.646.729 linhas (−5%), removendo tarifas negativas, distâncias nulas ou extremas, durações impossíveis e duplicatas, sem imputar valores onde a fonte estava vazia.
  
-Base limpa (amostra legível): [`Projeto_passo_a_passo (NY limpa).csv`](Projeto_passo_a_passo%20(NY%20limpa).csv)
+📁 Base de Dados: 📄 [Clique aqui para visualizar a prévia da planilha](previa_planilha.md)
+📊 [Clique aqui para acessar a planilha completa no Google Drive](https://docs.google.com/spreadsheets/d/1aaYyxFZXxBkfO3p35B9cdCzwx4kk-vLyaHBd0nNCkGM/edit?usp=sharing)
  
 > As médias e medianas acima são da base completa limpa. Os números da Etapa 2 vêm da amostra de 80.000 corridas de um dia e por isso diferem um pouco.
  
