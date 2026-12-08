@@ -385,9 +385,9 @@ Uma comparação só é justa se eu comparar coisas parecidas. De madrugada as c
  
 Transformei os achados em um painel interativo de página única. O gráfico principal fica no canto superior esquerdo: **corridas por hora (barras) e ganho em US$ por minuto (linha)**, que mostra o ganho caindo justamente nas horas de mais corridas. Ao lado, quatro indicadores (corridas, valor total, US$ por hora ocupada e gorjeta mediana) que respondem ao **filtro por período do dia**. Abaixo, o mapa de zonas, a mesma corrida de 1 a 3 mi por período, aeroporto vs cidade, gorjeta por distância e taxas por distância.
  
-![Dashboard](img/10_dashboard.png)
+🚕 Dashboard Interativa
  
-Arquivo: [`dashboard_ny_taxi.html`](dashboard_ny_taxi.html) · **[Ver dashboard ao vivo](https://SEU-USUARIO.github.io/NOME-DO-REPO/dashboard_ny_taxi.html)**
+Arquivo: [Ver Dashboard ao vivo](https://davidcunha-analista.github.io/NYC-Taxi-Data-Analysis-An-lise-Completa-de-Dados/Dashboard%20de%20T%C3%A1xi%20de%20Nova%20York.html)
  
 Decisões de design:
 * Só 0h às 21h, porque 22h e 23h estão incompletas.
